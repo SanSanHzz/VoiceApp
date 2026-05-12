@@ -1,0 +1,5 @@
+SpeechRecognition
+sounddevice
+Pillow
+pystray
+pywin32
