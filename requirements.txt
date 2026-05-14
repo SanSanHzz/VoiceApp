@@ -1,5 +1,8 @@
 SpeechRecognition
 sounddevice
+numpy
 Pillow
 pystray
 pywin32
+rapidfuzz
+vosk

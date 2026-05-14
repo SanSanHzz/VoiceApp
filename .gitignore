@@ -3,8 +3,12 @@ build/
 dist/
 *.spec
 
-# Models (no longer needed with Google STT)
+# Models (Vosk offline model - user downloaded)
 models/
+
+# User config
+config.json
+training_data.json
 
 # Logs
 *.log
