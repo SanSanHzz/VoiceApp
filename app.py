@@ -534,10 +534,13 @@ class VoiceLauncher:
             key = winreg.OpenKey(winreg.HKEY_CURRENT_USER,
                                  r"Software\Microsoft\Windows\CurrentVersion\Run",
                                  0, winreg.KEY_SET_VALUE)
-            exe_path = sys.executable
+            exe_dir = os.path.dirname(sys.executable)
+            pythonw = os.path.join(exe_dir, "pythonw.exe")
+            if not os.path.exists(pythonw):
+                pythonw = sys.executable
             script_path = os.path.abspath(__file__)
             winreg.SetValueEx(key, "VoiceLauncher", 0, winreg.REG_SZ,
-                              f'"{exe_path}" "{script_path}"')
+                              f'"{pythonw}" "{script_path}"')
             winreg.CloseKey(key)
             print("[DEBUG] Agregado a startup", file=sys.stderr)
         except Exception as e:

@@ -31,6 +31,10 @@ def scan_executables():
         if val and os.path.isdir(val):
             dirs_to_scan.add(os.path.normpath(val))
 
+    riot_dir = r"C:\Riot Games"
+    if os.path.isdir(riot_dir):
+        dirs_to_scan.add(os.path.normpath(riot_dir))
+
     local_appdata = os.environ.get("LOCALAPPDATA", "")
     if local_appdata:
         dirs_to_scan.add(os.path.normpath(os.path.join(local_appdata, "Programs")))
@@ -104,6 +108,12 @@ def scan_executables():
         "notion": [
             os.path.join(local_appdata, "Notion", "Notion.exe") if local_appdata else "",
             os.path.join(local_appdata, "Programs", "Notion", "Notion.exe") if local_appdata else "",
+        ],
+        "leagueclient": [
+            r"C:\Riot Games\League of Legends\LeagueClient.exe",
+        ],
+        "valorant": [
+            r"C:\Riot Games\VALORANT\live\VALORANT.exe",
         ],
     }
     for name, paths in known_paths.items():
